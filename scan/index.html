@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Scanner</title>
+<meta name="description" content="Scan a QR code in your browser with the camera or an image. Decoding stays on your device. Nothing is uploaded.">
+<link rel="canonical" href="https://qrcodemadeeasy.com/scan/">
+<meta name="author" content="Bud Hennekes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QR Code Scanner">
+<meta property="og:description" content="Scan a QR code in your browser with the camera or an image. Decoding stays on your device. Nothing is uploaded.">
+<meta property="og:url" content="https://qrcodemadeeasy.com/scan/">
+<meta property="og:image" content="https://qrcodemadeeasy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code Scanner">
+<meta name="twitter:description" content="Scan a QR code with your camera or an image. The decode stays on your device.">
+<meta name="twitter:image" content="https://qrcodemadeeasy.com/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:radial-gradient(1100px 520px at 84% -10%,rgba(56,189,248,.07),transparent 60%),radial-gradient(900px 460px at -5% 2%,rgba(37,99,235,.05),transparent 55%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+header{padding:26px 0 0}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.wordmark .dot{color:var(--accent)}
+.masthead nav{font-size:13px;font-weight:600}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;margin-left:18px}
+.masthead nav a:hover{color:var(--accent)}
+article{padding:34px 0 10px}
+.crumbs{font-size:13px;color:var(--ink-soft);margin-bottom:22px}
+.crumbs a{color:var(--ink-soft);text-decoration:none}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin-bottom:14px}
+article h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:38px 0 12px;line-height:1.2}
+article p{margin:0 0 16px}
+article p a,article li a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px}
+article ul,article ol{margin:0 0 18px;padding-left:22px}
+article li{margin:0 0 8px}
+.answer{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:0 0 26px;font-size:18px}
+.answer p{margin:0}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 18px}
+video{width:100%;max-height:420px;background:#14201c;border-radius:12px;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button, .file-btn{font:inherit;font-weight:700;border-radius:999px;padding:11px 18px;cursor:pointer;border:0}
+button.primary{background:var(--ink);color:var(--paper)}
+button.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.file-btn{display:inline-block;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink)}
+.file-btn input{display:none}
+.result{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;background:var(--paper-deep)}
+.result p{margin:0 0 8px}
+.result a{color:var(--accent-deep);font-weight:700;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;margin:0}
+.note{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--radius);padding:16px 20px;margin:0 0 24px;font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--accent);font-weight:700;margin-right:10px}
+.faq details[open] summary::before{content:"\2013"}
+.faq details p{margin:12px 0 0;color:var(--ink-soft)}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-left p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:13px;text-align:right}
+.foot-links a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:20px}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  h1{font-size:29px}
+  .masthead{flex-direction:column;align-items:flex-start;gap:10px}
+  .masthead nav{display:flex;gap:16px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .masthead nav a{margin-left:0;white-space:nowrap}
+  .foot-links{text-align:left}
+}
+</style>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/modern-minimal.css?v=20261006">
+</head>
+<body>
+<header class="wrap">
+  <div class="masthead">
+    <a class="wordmark" href="../">QR Codes Made Easy<span class="dot">.</span></a>
+    <nav>
+      <a href="../">Generator</a>
+      <a href="../guides/">Guides</a>
+      <a href="../tools/qr-code-size-calculator/">Print sizing</a>
+      <a href="../#support" style="color:var(--accent)">&#9829; Tip</a>
+    </nav>
+  </div>
+</header>
+<article class="wrap">
+  <div class="crumbs"><a href="../">Home</a> / QR code scanner</div>
+  <div class="eyebrow">Scanner</div>
+  <h1>QR Code Scanner</h1>
+  <div class="answer"><p>Point the camera at a code, or upload a picture of one. The decode happens in this browser. The image is not uploaded, and a link does not open until you click it.</p></div>
+
+  <div class="stage">
+    <video id="camera" playsinline muted hidden></video>
+    <div class="actions">
+      <button class="primary" id="start" type="button">Start camera</button>
+      <button class="secondary" id="stop" type="button" hidden>Stop camera</button>
+      <label class="file-btn">Upload an image
+        <input id="file" type="file" accept="image/*">
+      </label>
+    </div>
+  </div>
+  <div class="result" id="result" aria-live="polite">
+    <p id="status">No code yet. Start the camera or choose an image.</p>
+  </div>
+  <canvas id="frame" hidden></canvas>
+  <div class="note"><b>Read the address before you open it.</b> A QR code can contain any text. If the result is a web address you do not recognize, do not click it.</div>
+
+  <h2 id="how">How to use it</h2>
+  <ol>
+    <li><strong>Camera.</strong> Click Start camera and allow access. Hold the code steady until the result appears. The camera turns off when a code is found, or when you click Stop.</li>
+    <li><strong>Picture.</strong> Upload a PNG, JPG, or screenshot. This is the way to read a code that is already a file, including one on the same phone. See also <a href="../guides/scan-qr-code-from-screenshot/">scanning a QR code from a screenshot</a>.</li>
+    <li><strong>Phone camera instead.</strong> The built-in camera is still the right tool for a printed sign. Steps for <a href="../guides/scan-qr-code-iphone/">iPhone</a> and <a href="../guides/scan-qr-code-android/">Android</a>.</li>
+  </ol>
+  <p>This page reads QR codes. It does not make them. To make one, use the <a href="../?type=link#tool">generator</a>. If a code you made will not read, start with <a href="../guides/why-wont-my-qr-code-scan/">why a QR code will not scan</a>.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <div class="faq">
+    <details><summary>Does this QR scanner upload my image?</summary><p>No. The camera frame and the file you choose are decoded in your browser. This site does not receive the picture or the text inside the code.</p></details>
+    <details><summary>Why did the camera not start?</summary><p>The browser blocked camera access, or this page is not in a secure context. You can still upload an image of the code. On a phone, the built-in camera app is the other option.</p></details>
+    <details><summary>Can it read a QR code from a screenshot?</summary><p>Yes. Upload the screenshot. The whole code, including the blank margin, needs to be in the picture. A blurry or cropped code will not decode.</p></details>
+    <details><summary>Will it open the link automatically?</summary><p>No. If the code contains a web address, this page shows it as a link and waits for you to click. Read the address first.</p></details>
+  </div>
+</article>
+<footer>
+<div class="wrap foot-grid">
+<div class="foot-left">
+<a class="wordmark" href="../">QR Codes Made Easy<span class="dot">.</span></a>
+<p>Codes generated in your browser. They never expire. We never see your data. Built to make a point, free to keep it honest.</p>
+</div>
+<div class="foot-links">
+<a href="../guides/">All guides</a>
+<a href="https://www.paypal.com/paypalme/aboundlessworld" target="_blank" rel="noopener">&#9829; Tip the developer</a>
+<span style="font-weight:600;color:var(--ink-soft)">Built by Bud Hennekes</span>
+</div>
+</div>
+<div class="wrap foot-note">No cookies, no ad trackers, no accounts. The scanner does not upload the image.</div>
+</footer>
+<script src="jsQR.js"></script>
+<script>
+(function () {
+  var video = document.getElementById("camera");
+  var startBtn = document.getElementById("start");
+  var stopBtn = document.getElementById("stop");
+  var fileInput = document.getElementById("file");
+  var canvas = document.getElementById("frame");
+  var result = document.getElementById("result");
+  var stream = null;
+  var running = false;
+
+  function decodeFrame(imageData) {
+    if (typeof jsQR !== "function") return null;
+    var found = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: "attemptBoth" });
+    return found ? found.data : null;
+  }
+
+  function show(text) {
+    result.textContent = "";
+    if (!text) {
+      var miss = document.createElement("p");
+      miss.id = "status";
+      miss.textContent = "No QR code found. Use a sharper picture, and keep the whole code plus its blank margin in the frame.";
+      result.appendChild(miss);
+      return;
+    }
+    var label = document.createElement("p");
+    label.id = "status";
+    label.textContent = "Found a code. Read it before you open anything.";
+    result.appendChild(label);
+    var url = null;
+    try {
+      var parsed = new URL(text);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") url = parsed.href;
+    } catch (err) {}
+    if (url) {
+      var link = document.createElement("a");
+      link.href = url;
+      link.rel = "noopener";
+      link.textContent = url;
+      result.appendChild(link);
+    }
+    var raw = document.createElement("pre");
+    raw.textContent = text;
+    result.appendChild(raw);
+  }
+
+  function stopCamera() {
+    running = false;
+    if (stream) {
+      stream.getTracks().forEach(function (track) { track.stop(); });
+      stream = null;
+    }
+    video.hidden = true;
+    video.srcObject = null;
+    stopBtn.hidden = true;
+    startBtn.hidden = false;
+  }
+
+  function tick() {
+    if (!running) return;
+    if (video.readyState >= 2 && video.videoWidth) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      var text = decodeFrame(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (text) {
+        show(text);
+        stopCamera();
+        return;
+      }
+    }
+    setTimeout(tick, 250);
+  }
+
+  startBtn.addEventListener("click", function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      show(null);
+      document.getElementById("status").textContent = "This browser has no camera API here. Upload an image instead.";
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" } } })
+      .then(function (next) {
+        stream = next;
+        video.srcObject = stream;
+        video.hidden = false;
+        return video.play();
+      })
+      .then(function () {
+        running = true;
+        startBtn.hidden = true;
+        stopBtn.hidden = false;
+        document.getElementById("status").textContent = "Looking for a QR code…";
+        tick();
+      })
+      .catch(function () {
+        document.getElementById("status").textContent = "The camera did not start. Allow camera access, or upload an image of the code.";
+      });
+  });
+  stopBtn.addEventListener("click", stopCamera);
+
+  fileInput.addEventListener("change", function () {
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    stopCamera();
+    var img = new Image();
+    var objectUrl = URL.createObjectURL(file);
+    img.onload = function () {
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(objectUrl);
+      show(decodeFrame(ctx.getImageData(0, 0, canvas.width, canvas.height)));
+      fileInput.value = "";
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
+      document.getElementById("status").textContent = "That file could not be read as an image.";
+    };
+    img.src = objectUrl;
+  });
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Scanner","url":"https://qrcodemadeeasy.com/scan/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Camera access is optional. Decoding stays in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Scan a QR code with the camera or an uploaded image. Decoding stays on the device. Links do not open until you click them."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qrcodemadeeasy.com/"},{"@type":"ListItem","position":2,"name":"QR code scanner","item":"https://qrcodemadeeasy.com/scan/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this QR scanner upload my image?","acceptedAnswer":{"@type":"Answer","text":"No. The camera frame and the file you choose are decoded in your browser. This site does not receive the picture or the text inside the code."}},{"@type":"Question","name":"Why did the camera not start?","acceptedAnswer":{"@type":"Answer","text":"The browser blocked camera access, or this page is not in a secure context. You can still upload an image of the code. On a phone, the built-in camera app is the other option."}},{"@type":"Question","name":"Can it read a QR code from a screenshot?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload the screenshot. The whole code, including the blank margin, needs to be in the picture. A blurry or cropped code will not decode."}},{"@type":"Question","name":"Will it open the link automatically?","acceptedAnswer":{"@type":"Answer","text":"No. If the code contains a web address, this page shows it as a link and waits for you to click. Read the address first."}}]}</script>
+<!-- Cloudflare Web Analytics (cookieless, no personal data) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e699a778c1664635913d24d7c1367fc9"}'></script>
+</body>
+</html>

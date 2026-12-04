@@ -39,6 +39,7 @@ Static codes store the supplied content in the pattern. They have no expiry time
 - [Scan a QR code on iPhone](https://qrcodemadeeasy.com/guides/scan-qr-code-iphone/): Camera app, then Code Scanner.
 - [Scan a QR code on Android](https://qrcodemadeeasy.com/guides/scan-qr-code-android/): Camera app, then Google Lens.
 - [Scan a QR code from a screenshot](https://qrcodemadeeasy.com/guides/scan-qr-code-from-screenshot/): Second phone, Photos, or Google Lens.
+- [QR code scanner](https://qrcodemadeeasy.com/scan/): Camera or image upload. Decoding stays in the browser. Links do not open until clicked.
 
 ## Static codes and files
 

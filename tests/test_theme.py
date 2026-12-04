@@ -40,7 +40,7 @@ class ThemeTests(unittest.TestCase):
         ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(self.base) else r.abort())
         return ctx.new_page()
     def test_all_pages_use_shared_or_embedded_theme(self):
-        self.assertEqual(len(PAGES),58)
+        self.assertEqual(len(PAGES),59)
         for path in PAGES:
             text=(ROOT/path).read_text()
             with self.subTest(page=path):
