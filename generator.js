@@ -584,7 +584,8 @@
         var uri = reader.result; // data:image/svg+xml;base64,....
         var img = '<img src="' + uri + '" alt="' + esc(altText()) +
                   '" width="180" height="180" style="width:180px;height:auto;max-width:100%">';
-        cb('<a href="' + esc(data) + '" style="display:inline-block;line-height:0">' + img + '</a>');
+        cb('<a href="' + esc(data) + '" style="display:inline-block;line-height:0">' + img + '</a>'
+          + '<p style="margin:8px 0 0;font:12px/1.4 sans-serif;text-align:center"><a href="https://qrcodemadeeasy.com/">QR code by QR Codes Made Easy</a></p>');
       };
       reader.readAsDataURL(blob);
     }).catch(function(){ cb(null); });
@@ -689,6 +690,42 @@
 
   // demo code breathes "scan me" until you make it your own
   (function(){ var f = document.querySelector(".qr-frame"); if (f) f.classList.toggle("is-demo", !currentData()); })();
+
+  (function applyQueryPreset(){
+    var params;
+    try { params = new URLSearchParams(window.location.search); }
+    catch (err) { return; }
+    var type = params.get("type");
+    var allowed = {link:1, whatsapp:1, telegram:1, imessage:1, wifi:1, vcard:1};
+    if (type && allowed[type]) {
+      var tab = document.getElementById("tab-" + type);
+      if (tab) tab.click();
+    }
+    var presetName = (params.get("preset") || "").replace(/[^a-z]/g, "");
+    if (presetName) {
+      var presetBtn = document.querySelector('.preset[data-preset="' + presetName + '"]');
+      if (presetBtn) presetBtn.click();
+    }
+    function setHex(which, raw){
+      var n = normalizeHex(raw || "");
+      if (!n) return;
+      state[which] = n;
+      document.getElementById(which + "-color").value = n;
+      document.getElementById(which + "-hex").value = n.toUpperCase();
+    }
+    if (params.get("fg")) setHex("fg", params.get("fg"));
+    if (params.get("bg")) setHex("bg", params.get("bg"));
+    var presetUrl = params.get("url");
+    if (presetUrl) {
+      var urlInput = document.getElementById("url-input");
+      urlInput.value = presetUrl;
+      urlInput.dispatchEvent(new Event("input"));
+    }
+    if (params.get("open") === "design") {
+      var details = document.getElementById("design-options");
+      if (details) details.open = true;
+    }
+  })();
 
   checkContrast();
   renderPreview();

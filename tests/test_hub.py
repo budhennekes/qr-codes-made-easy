@@ -58,7 +58,7 @@ class HubTests(unittest.TestCase):
                 targets.add(p)
         expected = {'/guides/' + p.parent.name + '/' for p in (ROOT / 'guides').glob('*/index.html')}
         self.assertEqual(targets, expected)
-        self.assertEqual(len(expected), 20)
+        self.assertEqual(len(expected), 36)
         for target in ['/resources/guest-wifi-sign.html', '/resources/qr-print-checklist.pdf']:
             self.assertIsNotNone(hub.find('a', href=target))
         self.assertIn('visits', hub.get_text())

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Google Review QR Code — Free Generator, No Account — QR Codes Made Easy</title>
-<meta name="description" content="Make a Google review QR code in two minutes. Get your review link from Google Business Profile, paste it, download a branded PNG or SVG. Free, no account, never expires.">
+<title>QR Code for Google Reviews</title>
+<meta name="description" content="Make a QR code for Google reviews. Copy the link from Read reviews, then Get more reviews, check it on this page, and download a static PNG or SVG.">
 <link rel="canonical" href="https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/">
 <meta name="author" content="Bud Hennekes">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Google Review QR Code — Free Generator, No Account">
-<meta property="og:description" content="Make a Google review QR code in two minutes. Get your review link from Google Business Profile, paste it, download a branded PNG or SVG. Free, no account, never expires.">
+<meta property="og:title" content="QR Code for Google Reviews">
+<meta property="og:description" content="Make a QR code for Google reviews. Copy the link from Read reviews, then Get more reviews, check it on this page, and download a static PNG or SVG.">
 <meta property="og:url" content="https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/">
 <meta property="og:image" content="https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/og.png">
 <meta property="og:image:width" content="1200">
@@ -133,11 +133,11 @@ footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
 <article class="wrap">
   <div class="crumbs"><a href="../../">Home</a> / <a href="../">Guides</a> / Google review QR code</div>
   <div class="eyebrow">Reviews &amp; local</div>
-  <h1>Google Review QR Code</h1>
-  <div class="byline">By <b>Bud Hennekes</b>, who built <a href="../../">QR Codes Made Easy</a>. Updated November 2026.</div>
+  <h1>QR Code for Google Reviews</h1>
+  <div class="byline">By <b>Bud Hennekes</b>, who built <a href="../../">QR Codes Made Easy</a>. Updated December 4, 2026.</div>
   <img class="featured" src="og.webp" alt="How to Make a QR Code for Google Reviews: featured image from QR Codes Made Easy" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 26px" fetchpriority="high">
   <div class="answer"><p class="big">Get your review link from Google Business Profile (<strong>Read reviews → Get more reviews → Copy</strong>), paste it into the <a href="../../#tool">free generator</a>, pick your colors, and download. Two minutes. No account. The code is static, so it has no expiry timer and no redirect that can be switched off.</p><p>A QR code gets customers to the review form. It does not write or submit a review for them, and it cannot guarantee they will leave one.</p></div>
-  <div class="toc"><b>What's here</b><ol><li><a href="#get-link">Step 1: Get your Google review link</a></li><li><a href="#make-code">Step 2: Make and download the code</a></li><li><a href="#what-happens">What customers see when they scan</a></li><li><a href="#sign-wording">What to put on the sign</a></li><li><a href="#where">Where to put it — and how to proof it</a></li><li><a href="#expiry">Does the code expire?</a></li><li><a href="#rules">Review-request rules</a></li><li><a href="#faq">Common questions</a></li></ol></div>
+  <div class="toc"><b>What's here</b><ol><li><a href="#get-link">Step 1: Get your Google review link</a></li><li><a href="#make-code">Step 2: Make and download the code</a></li><li><a href="#what-happens">What customers see when they scan</a></li><li><a href="#check-link">Check the link you copied</a></li><li><a href="#sign-wording">What to put on the sign</a></li><li><a href="#where">Where to put it — and how to proof it</a></li><li><a href="#expiry">Does the code expire?</a></li><li><a href="#rules">Review-request rules</a></li><li><a href="#faq">Common questions</a></li></ol></div>
 
   <h2 id="get-link">Step 1: Get your Google review link</h2>
   <p>You need the review link from your own Google Business Profile. Do this on a computer, not a phone — Google only generates the QR image in a desktop browser.</p>
@@ -167,6 +167,38 @@ footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
     <li><strong>Google Maps app installed:</strong> some phones open the Maps app instead of a browser. The result is the same review form.</li>
   </ul>
   <p>The QR code opens the form. It cannot write a review, submit one, or tell you how many customers completed the process. The number of reviews in your Business Profile is the only real measure.</p>
+
+  <h2 id="check-link">Check the link you copied</h2>
+  <p>Paste the link below. The check runs in your browser and does not send the link anywhere. It cannot look up your business.</p>
+  <form id="review-link-check" style="margin:0 0 24px">
+    <label for="review-url" style="display:block;font-weight:700;margin-bottom:8px">Link from Google</label>
+    <input id="review-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review" style="width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)">
+    <button type="submit" style="margin-top:10px;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 18px;cursor:pointer">Check this link</button>
+    <p id="review-url-result" aria-live="polite" style="margin-top:12px"></p>
+  </form>
+  <script>
+  document.getElementById("review-link-check").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var raw = document.getElementById("review-url").value.trim();
+    var out = document.getElementById("review-url-result");
+    var parsed;
+    try { parsed = new URL(raw); }
+    catch (err) {
+      out.textContent = "That is not a full web address. In Google Business Profile, choose Read reviews, then Get more reviews, then Copy.";
+      return;
+    }
+    var host = parsed.hostname.replace(/^www\./, "");
+    var path = parsed.pathname + parsed.search;
+    var reviewish = /\/review\b|writereview|reviewdialog/i.test(path) || (host === "g.page" && /\/r\//.test(path));
+    if (reviewish) {
+      out.textContent = "This looks like a review link. Open it in a private window, confirm the business name, then paste it into the generator. The code opens the form. It does not submit a review.";
+    } else if (/google\./.test(host) && /maps|place/i.test(parsed.href)) {
+      out.textContent = "This looks like a Maps listing, not the review form. In Google Business Profile, choose Read reviews, then Get more reviews, then Copy.";
+    } else {
+      out.textContent = "This does not look like a Google review link. Use the link from your Business Profile: Read reviews, then Get more reviews, then Copy.";
+    }
+  });
+  </script>
 
   <h2 id="sign-wording">What to put on the sign</h2>
   <p>Give people a clear, optional invitation — something that tells them what they will get and why it is worth a moment of their time. For example:</p>
@@ -239,7 +271,7 @@ footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
 </div>
 <div class="wrap foot-note">No cookies, no ad trackers, no accounts. Just a QR code that works.</div>
 </footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google Review QR Code — Free Generator, No Account", "description": "Make a Google review QR code in two minutes. Get your review link from Google Business Profile, paste it, download a branded PNG or SVG. Free, no account, never expires.", "datePublished": "2026-07-09", "dateModified": "2026-11-21", "author": {"@type": "Person", "name": "Bud Hennekes", "url": "https://qrcodemadeeasy.com/"}, "publisher": {"@type": "Organization", "name": "QR Codes Made Easy", "url": "https://qrcodemadeeasy.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/"}, "image": "https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "QR Code for Google Reviews", "description": "Make a QR code for Google reviews. Copy the link from Read reviews, then Get more reviews, check it on this page, and download a static PNG or SVG.", "datePublished": "2026-07-09", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Bud Hennekes", "url": "https://qrcodemadeeasy.com/"}, "publisher": {"@type": "Organization", "name": "QR Codes Made Easy", "url": "https://qrcodemadeeasy.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/"}, "image": "https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/og.png"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrcodemadeeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcodemadeeasy.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Google review QR code", "item": "https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a Google review QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Get your review link from Google Business Profile (Read reviews → Get more reviews → Copy), paste it into the Website tab in the generator, choose your design, and download PNG or SVG. Free, no account."}}, {"@type": "Question", "name": "Where do I find my Google review link?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in to business.google.com , open your profile, select Read reviews, then Get more reviews, and click Copy. The link usually looks like g.page/r/…/review. You must do this on a computer — Google does not generate the link on mobile."}}, {"@type": "Question", "name": "Can I get a Google review QR code without another generator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a computer, open your Google Business Profile, select Read reviews → Get more reviews, and right-click the QR code Google shows you, then choose Save image as…. That image is ready to use. Use this generator if you want to change the colors, add your logo, or export an SVG for print."}}, {"@type": "Question", "name": "What do customers see when they scan?", "acceptedAnswer": {"@type": "Answer", "text": "Their phone opens the Google review form for your business. Customers signed in to Google can rate and write immediately. Those not signed in are prompted to sign in first. Some phones open the Google Maps app instead of a browser; the result is the same form. The code cannot submit a review automatically."}}, {"@type": "Question", "name": "Will it work in a restaurant, shop, or at an event?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as long as the printed code is large enough to scan, the quiet-zone border is intact, and the destination is reachable. Test a printed sample at the actual size before ordering a run. Glare from a plastic holder or low contrast between code and background are the most common scan failures."}}, {"@type": "Question", "name": "Can I change the review link after printing?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside a static QR code. The URL is baked into the pattern. If you need to point to a different link, generate a new code and replace the printed versions."}}, {"@type": "Question", "name": "Can I offer a discount for a review?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google's policy prohibits incentives for reviews, including payment, discounts, and free goods or services. Invite an honest review without a reward."}}]}</script>
 <!-- Cloudflare Web Analytics (cookieless, no personal data) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e699a778c1664635913d24d7c1367fc9"}'></script>

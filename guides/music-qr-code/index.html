@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music QR Code</title>
+<meta name="description" content="Make a music QR code that opens a song, artist, or playlist on Spotify, YouTube, or Apple Music. One link per code, tested before you print.">
+<link rel="canonical" href="https://qrcodemadeeasy.com/guides/music-qr-code/">
+<meta name="author" content="Bud Hennekes">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Music QR Code">
+<meta property="og:description" content="Make a music QR code that opens a song, artist, or playlist on Spotify, YouTube, or Apple Music. One link per code, tested before you print.">
+<meta property="og:url" content="https://qrcodemadeeasy.com/guides/music-qr-code/">
+<meta property="og:image" content="https://qrcodemadeeasy.com/guides/music-qr-code/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Music QR Code">
+<meta name="twitter:description" content="Make a music QR code that opens a song, artist, or playlist on Spotify, YouTube, or Apple Music. One link per code, tested before you print.">
+<meta name="twitter:image" content="https://qrcodemadeeasy.com/guides/music-qr-code/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:radial-gradient(1100px 520px at 84% -10%,rgba(56,189,248,.07),transparent 60%),radial-gradient(900px 460px at -5% 2%,rgba(37,99,235,.05),transparent 55%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+header{padding:26px 0 0}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.wordmark .dot{color:var(--accent)}
+.masthead nav{font-size:13px;font-weight:600}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;margin-left:18px}
+.masthead nav a:hover{color:var(--accent)}
+article{padding:34px 0 10px}
+.crumbs{font-size:13px;color:var(--ink-soft);margin-bottom:22px}
+.crumbs a{color:var(--ink-soft);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin-bottom:14px}
+.byline{font-size:14px;color:var(--ink-soft);margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.byline b{color:var(--ink);font-weight:600}
+article h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:38px 0 12px;line-height:1.2}
+article h3{font-size:18px;font-weight:700;margin:24px 0 8px}
+article p{margin:0 0 16px}
+article p a,article li a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+article ul,article ol{margin:0 0 18px;padding-left:22px}
+article li{margin:0 0 8px}
+strong{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-deep);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;margin:0 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-deep);font-weight:700;font-size:13px}
+tr:last-child td{border-bottom:none}
+.answer{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:0 0 26px;font-size:18px}
+.answer p{margin:0 0 10px}
+.answer p:last-child{margin:0}
+.answer .big{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);line-height:1.4}
+.toc{background:var(--paper-deep);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:0 0 30px;font-size:14px}
+.toc b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+.toc a{color:var(--ink);text-decoration:none;display:inline}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:0 0 4px}
+.note{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--radius);padding:16px 20px;margin:0 0 24px;font-size:15px}
+.note b{color:var(--accent-deep)}
+.faq{margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--accent);font-weight:700;margin-right:10px}
+.faq details[open] summary::before{content:"\2013"}
+.faq details p{margin:12px 0 0;color:var(--ink-soft)}
+.cta{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:26px 26px;margin:36px 0 10px;text-align:center}
+.cta h2{font-family:var(--serif);color:var(--paper);margin:0 0 8px;font-size:24px}
+.cta p{color:#cfc7b8;margin:0 0 16px;font-size:15px}
+.cta a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px;font-size:15px}
+.cta a.btn:hover{background:var(--accent-deep)}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-left{max-width:420px}
+.foot-left p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:13px;text-align:right}
+.foot-links a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:20px}
+.nextstep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:18px 22px;margin:26px 0}
+.nextstep b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.nextstep p{margin:0 0 10px;font-size:15px;color:var(--ink-soft)}
+.nextstep .links a{display:inline-block;font-weight:600;color:var(--accent-deep);text-decoration:none;font-size:15px}
+.nextstep .links a:hover{text-decoration:underline}
+.nextstep .aff-mini{font-size:12px;color:var(--ink-soft);margin:8px 0 0;font-style:italic}
+
+/* depth + mobile polish */
+.answer,.toc,.nextstep,.g-card,.tbl-wrap table{box-shadow:0 1px 2px rgba(20,32,28,.03),0 12px 30px -22px rgba(20,32,28,.14)}
+.featured{box-shadow:0 2px 8px rgba(20,32,28,.08),0 22px 48px -24px rgba(20,32,28,.32)}
+.cta,.cta-band{box-shadow:0 18px 44px -24px rgba(20,32,28,.4)}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  article{padding:26px 0 10px}
+  h1{font-size:29px}
+  .byline{margin-bottom:20px;padding-bottom:16px}
+  .featured{border-radius:12px;margin:0 0 22px}
+  .answer{padding:16px 18px;font-size:16.5px}
+  .answer .big{font-size:18px}
+  .toc{padding:14px 16px}
+  article h2{font-size:23px;margin:30px 0 10px}
+  .masthead{flex-direction:column;align-items:flex-start;gap:10px}
+  .masthead nav{display:flex;gap:16px;margin-left:0;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .masthead nav::-webkit-scrollbar{display:none}
+  .masthead nav a{margin-left:0;white-space:nowrap;flex:none}
+  .foot-links{text-align:left}
+}
+
+
+</style>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/modern-minimal.css?v=20261006">
+</head>
+<body>
+<header class="wrap">
+  <div class="masthead">
+    <a class="wordmark" href="../../">QR Codes Made Easy<span class="dot">.</span></a>
+    <nav>
+      <a href="../../">Generator</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../tools/qr-code-size-calculator/">Print sizing</a>
+      <a href="../../#support" style="color:var(--accent)">&#9829; Tip</a>
+    </nav>
+  </div>
+</header>
+<article class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../">Guides</a> / Music QR code</div>
+  <div class="eyebrow">Music</div>
+  <h1>Music QR Code</h1>
+  <div class="byline">By <b>Bud Hennekes</b>, who built <a href="../../">QR Codes Made Easy</a>. Updated December 4, 2026.</div>
+  <img class="featured" src="og.webp" alt="QR codes for a song, an artist page, and a playlist" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 26px" fetchpriority="high">
+  <div class="answer"><p class="big">Pick one destination and copy its public link: a Spotify artist or track, a YouTube video, or an Apple Music page. Paste that single URL into the generator. One code cannot open whichever app the listener prefers. If you need that, put the choices on a page you control and encode the page.</p></div>
+  <div class="toc"><b>What's here</b><ol><li><a href="#one">One code, one link</a></li><li><a href="#where">Spotify, YouTube, Apple Music</a></li><li><a href="#page">A page you control</a></li><li><a href="#print">Merch and set lists</a></li></ol></div>
+  
+<h2 id="one">A QR code holds one destination</h2>
+<p>People ask for a music QR code when they want a listener to press play. The code can store one URL. It cannot detect whether the person uses Spotify, Apple Music, or YouTube and then choose. Pick the place your listeners already are, or put all the links on one page and encode that page.</p>
+<h2 id="where">Where to copy the link</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Service</th><th>Link that belongs in the code</th><th>Guide</th></tr></thead>
+<tbody>
+<tr><td>Spotify</td><td><code>https://open.spotify.com/...</code> for the artist, album, track, or playlist</td><td><a href="../qr-code-for-spotify/">Spotify QR code</a></td></tr>
+<tr><td>YouTube</td><td><code>https://www.youtube.com/@yourhandle</code> or a <code>watch?v=</code> video link</td><td><a href="../qr-code-for-youtube/">YouTube QR code</a></td></tr>
+<tr><td>Apple Music</td><td>The public <code>music.apple.com</code> link from Share. Open it in a private window before you print.</td><td>Use the same steps as the other two. There is no separate Apple tool on this site.</td></tr>
+<tr><td>Bandcamp or your shop</td><td>The album page on the site you control</td><td>Paste it on the Website tab.</td></tr>
+</tbody>
+</table></div>
+<p>Artist and album pages age better than a single track. A track link is right when the printed piece is the single: a sticker in the sleeve, a one-night flyer, a presave card with the title written next to the code.</p>
+<h2 id="page">When you want every service</h2>
+<ol>
+<li>Make a simple page with the song title and one button per service.</li>
+<li>Host it at a URL you can keep. A free page you will forget is how music codes die.</li>
+<li>Encode that URL. Later you can add a new service on the page without reprinting the sleeve.</li>
+</ol>
+<p>That page is still a static code. You edit the page, not the ink. The difference between that and a vendor redirect is covered in <a href="../static-vs-dynamic-qr-code/">static vs dynamic</a>.</p>
+<h2 id="print">Print it like a logo, test it like a link</h2>
+<p>Dark code, light background, blank margin, away from the fold of a jacket or the curve of a bottle. Download SVG for a printer. Scan a proof with a phone that is not logged into your own music account, and confirm it opens the right release.</p>
+<p>Write the song title in type. A square with no words is a guessing game in a merch pile.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <div class="faq"><details><summary>How do I make a music QR code?</summary><p>Copy the public link for the artist, album, or track and paste it into a QR generator. Test the link in a private window before you print.</p></details><details><summary>Can one QR code open Spotify and Apple Music?</summary><p>Not by itself. It stores one URL. Put a button for each service on a page you control, and encode that page.</p></details><details><summary>Should I link the song or the artist?</summary><p>Link the artist or album for merch you will leave in the world. Link the track when the piece is about that one song.</p></details><details><summary>Will a music QR code expire?</summary><p>The pattern has no timer. The streaming page has to stay up. If you encoded a short redirect, that redirect has its own rules.</p></details></div>
+  <div class="cta"><h2>Make a music QR code</h2><p>Paste one public song, artist, or playlist link.</p><a class="btn" href="../../?type=link#tool">Open the generator</a></div>
+</article>
+<footer>
+<div class="wrap foot-grid">
+<div class="foot-left">
+<a class="wordmark" href="../../">QR Codes Made Easy<span class="dot">.</span></a>
+<p>Codes generated in your browser. They never expire. We never see your data. Built to make a point, free to keep it honest.</p>
+</div>
+<div class="foot-links">
+<a href="../../guides/">All guides</a>
+<a href="https://www.paypal.com/paypalme/aboundlessworld" target="_blank" rel="noopener">&#9829; Tip the developer</a>
+<span style="font-weight:600;color:var(--ink-soft)">Built by Bud Hennekes</span>
+</div>
+</div>
+<div class="wrap foot-note">No cookies, no ad trackers, no accounts. Just a QR code that works.</div>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Music QR Code", "description": "Make a music QR code that opens a song, artist, or playlist on Spotify, YouTube, or Apple Music. One link per code, tested before you print.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Bud Hennekes", "url": "https://qrcodemadeeasy.com/"}, "publisher": {"@type": "Organization", "name": "QR Codes Made Easy", "url": "https://qrcodemadeeasy.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://qrcodemadeeasy.com/guides/music-qr-code/"}, "image": "https://qrcodemadeeasy.com/guides/music-qr-code/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrcodemadeeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcodemadeeasy.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Music QR code", "item": "https://qrcodemadeeasy.com/guides/music-qr-code/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a music QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the public link for the artist, album, or track and paste it into a QR generator. Test the link in a private window before you print."}}, {"@type": "Question", "name": "Can one QR code open Spotify and Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. It stores one URL. Put a button for each service on a page you control, and encode that page."}}, {"@type": "Question", "name": "Should I link the song or the artist?", "acceptedAnswer": {"@type": "Answer", "text": "Link the artist or album for merch you will leave in the world. Link the track when the piece is about that one song."}}, {"@type": "Question", "name": "Will a music QR code expire?", "acceptedAnswer": {"@type": "Answer", "text": "The pattern has no timer. The streaming page has to stay up. If you encoded a short redirect, that redirect has its own rules."}}]}</script>
+<!-- Cloudflare Web Analytics (cookieless, no personal data) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e699a778c1664635913d24d7c1367fc9"}'></script>
+</body>
+</html>

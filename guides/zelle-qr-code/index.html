@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zelle QR Code</title>
+<meta name="description" content="A Zelle QR code that moves money comes from your bank&#x27;s Zelle screen. Here is what a normal QR code can put on a sign, and what to leave out.">
+<link rel="canonical" href="https://qrcodemadeeasy.com/guides/zelle-qr-code/">
+<meta name="author" content="Bud Hennekes">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zelle QR Code">
+<meta property="og:description" content="A Zelle QR code that moves money comes from your bank&#x27;s Zelle screen. Here is what a normal QR code can put on a sign, and what to leave out.">
+<meta property="og:url" content="https://qrcodemadeeasy.com/guides/zelle-qr-code/">
+<meta property="og:image" content="https://qrcodemadeeasy.com/guides/zelle-qr-code/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zelle QR Code">
+<meta name="twitter:description" content="A Zelle QR code that moves money comes from your bank&#x27;s Zelle screen. Here is what a normal QR code can put on a sign, and what to leave out.">
+<meta name="twitter:image" content="https://qrcodemadeeasy.com/guides/zelle-qr-code/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:radial-gradient(1100px 520px at 84% -10%,rgba(56,189,248,.07),transparent 60%),radial-gradient(900px 460px at -5% 2%,rgba(37,99,235,.05),transparent 55%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+header{padding:26px 0 0}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.wordmark .dot{color:var(--accent)}
+.masthead nav{font-size:13px;font-weight:600}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;margin-left:18px}
+.masthead nav a:hover{color:var(--accent)}
+article{padding:34px 0 10px}
+.crumbs{font-size:13px;color:var(--ink-soft);margin-bottom:22px}
+.crumbs a{color:var(--ink-soft);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin-bottom:14px}
+.byline{font-size:14px;color:var(--ink-soft);margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.byline b{color:var(--ink);font-weight:600}
+article h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:38px 0 12px;line-height:1.2}
+article h3{font-size:18px;font-weight:700;margin:24px 0 8px}
+article p{margin:0 0 16px}
+article p a,article li a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+article ul,article ol{margin:0 0 18px;padding-left:22px}
+article li{margin:0 0 8px}
+strong{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper-deep);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;margin:0 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-deep);font-weight:700;font-size:13px}
+tr:last-child td{border-bottom:none}
+.answer{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:0 0 26px;font-size:18px}
+.answer p{margin:0 0 10px}
+.answer p:last-child{margin:0}
+.answer .big{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);line-height:1.4}
+.toc{background:var(--paper-deep);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:0 0 30px;font-size:14px}
+.toc b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+.toc a{color:var(--ink);text-decoration:none;display:inline}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:0 0 4px}
+.note{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--radius);padding:16px 20px;margin:0 0 24px;font-size:15px}
+.note b{color:var(--accent-deep)}
+.faq{margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--accent);font-weight:700;margin-right:10px}
+.faq details[open] summary::before{content:"\2013"}
+.faq details p{margin:12px 0 0;color:var(--ink-soft)}
+.cta{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:26px 26px;margin:36px 0 10px;text-align:center}
+.cta h2{font-family:var(--serif);color:var(--paper);margin:0 0 8px;font-size:24px}
+.cta p{color:#cfc7b8;margin:0 0 16px;font-size:15px}
+.cta a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px;font-size:15px}
+.cta a.btn:hover{background:var(--accent-deep)}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding:28px 0 40px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-left{max-width:420px}
+.foot-left p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:13px;text-align:right}
+.foot-links a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:20px}
+.nextstep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:18px 22px;margin:26px 0}
+.nextstep b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.nextstep p{margin:0 0 10px;font-size:15px;color:var(--ink-soft)}
+.nextstep .links a{display:inline-block;font-weight:600;color:var(--accent-deep);text-decoration:none;font-size:15px}
+.nextstep .links a:hover{text-decoration:underline}
+.nextstep .aff-mini{font-size:12px;color:var(--ink-soft);margin:8px 0 0;font-style:italic}
+
+/* depth + mobile polish */
+.answer,.toc,.nextstep,.g-card,.tbl-wrap table{box-shadow:0 1px 2px rgba(20,32,28,.03),0 12px 30px -22px rgba(20,32,28,.14)}
+.featured{box-shadow:0 2px 8px rgba(20,32,28,.08),0 22px 48px -24px rgba(20,32,28,.32)}
+.cta,.cta-band{box-shadow:0 18px 44px -24px rgba(20,32,28,.4)}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  article{padding:26px 0 10px}
+  h1{font-size:29px}
+  .byline{margin-bottom:20px;padding-bottom:16px}
+  .featured{border-radius:12px;margin:0 0 22px}
+  .answer{padding:16px 18px;font-size:16.5px}
+  .answer .big{font-size:18px}
+  .toc{padding:14px 16px}
+  article h2{font-size:23px;margin:30px 0 10px}
+  .masthead{flex-direction:column;align-items:flex-start;gap:10px}
+  .masthead nav{display:flex;gap:16px;margin-left:0;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .masthead nav::-webkit-scrollbar{display:none}
+  .masthead nav a{margin-left:0;white-space:nowrap;flex:none}
+  .foot-links{text-align:left}
+}
+
+
+</style>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/modern-minimal.css?v=20261006">
+</head>
+<body>
+<header class="wrap">
+  <div class="masthead">
+    <a class="wordmark" href="../../">QR Codes Made Easy<span class="dot">.</span></a>
+    <nav>
+      <a href="../../">Generator</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../tools/qr-code-size-calculator/">Print sizing</a>
+      <a href="../../#support" style="color:var(--accent)">&#9829; Tip</a>
+    </nav>
+  </div>
+</header>
+<article class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../">Guides</a> / Zelle QR code</div>
+  <div class="eyebrow">Payments</div>
+  <h1>Zelle QR Code</h1>
+  <div class="byline">By <b>Bud Hennekes</b>, who built <a href="../../">QR Codes Made Easy</a>. Updated December 4, 2026.</div>
+  <img class="featured" src="og.webp" alt="What a Zelle QR code can and cannot do on a printed sign" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 26px" fetchpriority="high">
+  <div class="answer"><p class="big">The QR code that starts a Zelle payment is the one inside your bank or the Zelle screen. This generator builds an ordinary QR code. Use it to open a page that tells people who to pay. Do not put an account number, routing number, or bank password in a QR code.</p></div>
+  <div class="toc"><b>What's here</b><ol><li><a href="#bank">Use the code your bank shows</a></li><li><a href="#sign">What you can print on a sign</a></li><li><a href="#never">What never belongs in the code</a></li><li><a href="#make">Make the instruction code</a></li></ol></div>
+  
+<h2 id="bank">The payment code comes from Zelle, not from a website form</h2>
+<p>Banks that offer Zelle show a QR code in the Zelle part of the app, meant for the person standing next to you. That image is the one tied to receiving money in that app. Save it from the bank's own screen if the bank lets you, and print that file if you are sure it is the current code.</p>
+<p>A normal QR generator cannot invent that bank code from your name. If a site offers a "Zelle QR" after you type an email address, read exactly what the image contains before you print it. Decode it. You should be able to explain every character in the result.</p>
+<h2 id="sign">A printed sign needs words, and sometimes a link</h2>
+<p>At a market, a studio, or on an invoice, people need three facts: the name to enter in Zelle, the email or U.S. mobile number enrolled with Zelle, and what the payment is for. Put those in type next to any code.</p>
+<p>A QR code can open a simple page you host that repeats those instructions. That is useful when the sign is small. It does not move the money. The payer still opens their bank app and sends the Zelle payment.</p>
+<ol>
+<li>Write a short page: who you are, the Zelle email or phone, and a note such as "include your order number."</li>
+<li>Open the page in a private window and check that it loads without a login.</li>
+<li>Paste that page's URL into <a href="../../?type=link#tool">the generator</a>.</li>
+</ol>
+<h2 id="never">Leave the bank secrets out of the pattern</h2>
+<ul>
+<li>Do not encode a routing number, account number, debit card, or password.</li>
+<li>Do not encode a photo of your bank statement.</li>
+<li>Do not ask someone to scan a code that opens your online banking login.</li>
+</ul>
+<p>Anything in a QR code can be read by anyone who can see the image. Treat the file like a poster, because that is what it is.</p>
+<h2 id="make">If you need a different payment app</h2>
+<p>Some apps publish a profile URL you can check in a browser. See the pages for <a href="../cash-app-qr-code/">Cash App</a>, <a href="../venmo-qr-code/">Venmo</a>, and <a href="../qr-code-for-paypal/">PayPal</a>. The rule is the same: confirm the link while signed out, and do not encode anything you would not print in plain text.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <div class="faq"><details><summary>How do I make a Zelle QR code?</summary><p>Open Zelle in your bank&#x27;s app and use the QR code it shows for receiving money. A website QR generator can open an instruction page. It does not create the bank&#x27;s payment code from your email address.</p></details><details><summary>Can I put my Zelle email in a QR code?</summary><p>You can put it on a page the code opens, or in text beside the code. Do not put an account number, routing number, or password in the code.</p></details><details><summary>Will a Zelle QR code expire?</summary><p>A static QR file has no timer. Your bank&#x27;s in-app code follows the bank&#x27;s rules. If the bank tells you to refresh it, use the new image.</p></details><details><summary>Is it safe to print a payment QR code on a flyer?</summary><p>Only if you know what the code contains. Decode it first. A flyer is public, so the code is public.</p></details></div>
+  <div class="cta"><h2>Make a QR code for your payment page</h2><p>Paste a page you control. Do not paste a bank login or an account number.</p><a class="btn" href="../../?type=link#tool">Open the generator</a></div>
+</article>
+<footer>
+<div class="wrap foot-grid">
+<div class="foot-left">
+<a class="wordmark" href="../../">QR Codes Made Easy<span class="dot">.</span></a>
+<p>Codes generated in your browser. They never expire. We never see your data. Built to make a point, free to keep it honest.</p>
+</div>
+<div class="foot-links">
+<a href="../../guides/">All guides</a>
+<a href="https://www.paypal.com/paypalme/aboundlessworld" target="_blank" rel="noopener">&#9829; Tip the developer</a>
+<span style="font-weight:600;color:var(--ink-soft)">Built by Bud Hennekes</span>
+</div>
+</div>
+<div class="wrap foot-note">No cookies, no ad trackers, no accounts. Just a QR code that works.</div>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Zelle QR Code", "description": "A Zelle QR code that moves money comes from your bank's Zelle screen. Here is what a normal QR code can put on a sign, and what to leave out.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Bud Hennekes", "url": "https://qrcodemadeeasy.com/"}, "publisher": {"@type": "Organization", "name": "QR Codes Made Easy", "url": "https://qrcodemadeeasy.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://qrcodemadeeasy.com/guides/zelle-qr-code/"}, "image": "https://qrcodemadeeasy.com/guides/zelle-qr-code/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrcodemadeeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcodemadeeasy.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Zelle QR code", "item": "https://qrcodemadeeasy.com/guides/zelle-qr-code/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a Zelle QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Open Zelle in your bank's app and use the QR code it shows for receiving money. A website QR generator can open an instruction page. It does not create the bank's payment code from your email address."}}, {"@type": "Question", "name": "Can I put my Zelle email in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "You can put it on a page the code opens, or in text beside the code. Do not put an account number, routing number, or password in the code."}}, {"@type": "Question", "name": "Will a Zelle QR code expire?", "acceptedAnswer": {"@type": "Answer", "text": "A static QR file has no timer. Your bank's in-app code follows the bank's rules. If the bank tells you to refresh it, use the new image."}}, {"@type": "Question", "name": "Is it safe to print a payment QR code on a flyer?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you know what the code contains. Decode it first. A flyer is public, so the code is public."}}]}</script>
+<!-- Cloudflare Web Analytics (cookieless, no personal data) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e699a778c1664635913d24d7c1367fc9"}'></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ def soup(path):
 
 class GuideTests(unittest.TestCase):
     def test_featured_images_are_compact_and_originals_preserved(self):
-        self.assertEqual(len(GUIDES), 20)
+        self.assertEqual(len(GUIDES), 36)
         for path in GUIDES:
             with self.subTest(page=str(path.relative_to(ROOT))):
                 for image in soup(path).select('img.featured'):
@@ -92,7 +92,7 @@ class GuideTests(unittest.TestCase):
         schemas = [json.loads(x.string) for x in doc.select('script[type="application/ld+json"]')]
         article = next(x for x in schemas if x.get('@type') == 'Article')
         faq = next(x for x in schemas if x.get('@type') == 'FAQPage')
-        self.assertEqual(article['dateModified'], '2026-11-21')
+        self.assertEqual(article['dateModified'], '2026-12-04')
         self.assertEqual(visible, {x['name']: x['acceptedAnswer']['text'] for x in faq['mainEntity']})
         external_links = {a['href'] for a in doc.select('a[href]')}
         self.assertIn('https://support.google.com/business/answer/16816815?hl=en', external_links)
@@ -113,7 +113,7 @@ class GuideTests(unittest.TestCase):
         visible = {x.summary.get_text(strip=True): x.p.get_text(' ', strip=True) for x in doc.select('.faq details')}
         self.assertEqual(visible, {x['name']: x['acceptedAnswer']['text'] for x in faq['mainEntity']})
         article = next(x for x in schemas if x.get('@type') == 'Article')
-        self.assertEqual(article['dateModified'], '2026-10-04')
+        self.assertEqual(article['dateModified'], '2026-12-04')
         self.assertEqual(article['description'], doc.select_one('meta[name=description]')['content'])
 
     def test_all_guide_faq_answers_match_without_punctuation_normalization(self):
@@ -152,10 +152,11 @@ class GuideTests(unittest.TestCase):
         self.assertIn('alignment pattern in the center', text)
         self.assertIn('printed proof', text)
         self.assertIn('codewords', text)
-        for slug in ('do-qr-codes-expire', 'qr-code-logo-size'):
+        expected_dates = {'do-qr-codes-expire': '2026-12-04', 'qr-code-logo-size': '2026-10-04'}
+        for slug, modified in expected_dates.items():
             page = soup(ROOT / 'guides' / slug / 'index.html')
             article = next(json.loads(s.string) for s in page.select('script[type="application/ld+json"]') if json.loads(s.string).get('@type') == 'Article')
-            self.assertEqual(article['dateModified'], '2026-10-04')
+            self.assertEqual(article['dateModified'], modified)
             self.assertEqual(article['description'], page.select_one('meta[name=description]')['content'])
 
     def test_hub_does_not_promise_exact_scan_counts(self):
