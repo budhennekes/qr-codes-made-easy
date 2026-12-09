@@ -15,6 +15,44 @@ Static codes store the supplied content in the pattern. They have no expiry time
 - [QR code for Wi-Fi](https://qrcodemadeeasy.com/guides/qr-code-for-wifi/): Help guests connect to a network.
 - [Track QR code visits without a subscription](https://qrcodemadeeasy.com/guides/track-qr-code-scans-without-subscription/): Understand the limits of destination analytics.
 
+## Use-case pages
+
+- [QR code for YouTube](https://qrcodemadeeasy.com/guides/qr-code-for-youtube/): Channel, video, or playlist link, with tracking parameters removed.
+- [QR code for Spotify](https://qrcodemadeeasy.com/guides/qr-code-for-spotify/): Use the open.spotify.com address, not a short redirect.
+- [QR code for Snapchat](https://qrcodemadeeasy.com/guides/qr-code-for-snapchat/): A standard QR code of the public add link. A Snapcode is a different pattern.
+- [QR code for a Facebook Page](https://qrcodemadeeasy.com/guides/qr-code-for-facebook/): Public page URL, checked while signed out.
+- [Zelle QR code](https://qrcodemadeeasy.com/guides/zelle-qr-code/): The payment code comes from the bank. A normal QR code can open payment instructions. Do not encode account numbers.
+- [Cash App QR code](https://qrcodemadeeasy.com/guides/cash-app-qr-code/): Public $cashtag link, confirmed in a private window.
+- [Venmo QR code](https://qrcodemadeeasy.com/guides/venmo-qr-code/): Public profile URL. Review what strangers can see.
+- [QR code for X](https://qrcodemadeeasy.com/guides/qr-code-for-x/): Public x.com profile or a single post.
+- [QR code for TikTok](https://qrcodemadeeasy.com/guides/qr-code-for-tiktok/): Public @ profile URL.
+- [QR code for PayPal](https://qrcodemadeeasy.com/guides/qr-code-for-paypal/): PayPal.Me link, read in full before printing.
+- [Music QR code](https://qrcodemadeeasy.com/guides/music-qr-code/): One link per code, or a page you control that lists every service.
+- [QR code for LinkedIn](https://qrcodemadeeasy.com/guides/qr-code-for-linkedin/): Public profile URL for a card, resume, or badge.
+- [QR code for Instagram](https://qrcodemadeeasy.com/guides/qr-code-for-instagram/): Profile, post, or a page you can change later.
+- [QR code for a business card](https://qrcodemadeeasy.com/guides/qr-code-for-a-business-card/): URL you control, or a vCard, with starting sizes.
+- [QR code for a Google Form](https://qrcodemadeeasy.com/guides/qr-code-for-a-google-form/): Responder link, checked for a sign-in wall.
+- [QR code for Google reviews](https://qrcodemadeeasy.com/guides/qr-code-for-google-reviews/): Review link from Google Business Profile, plus an in-browser link check.
+
+## Scanning
+
+- [Scan a QR code on iPhone](https://qrcodemadeeasy.com/guides/scan-qr-code-iphone/): Camera app, then Code Scanner.
+- [Scan a QR code on Android](https://qrcodemadeeasy.com/guides/scan-qr-code-android/): Camera app, then Google Lens.
+- [Scan a QR code from a screenshot](https://qrcodemadeeasy.com/guides/scan-qr-code-from-screenshot/): Second phone, Photos, or Google Lens.
+- [QR code scanner](https://qrcodemadeeasy.com/scan/): Camera or image upload. Decoding stays in the browser. Links do not open until clicked.
+
+## Static codes and files
+
+- [Do QR codes expire?](https://qrcodemadeeasy.com/guides/do-qr-codes-expire/): What was checked on 4 December 2026, and what still has to stay online.
+- [Static vs dynamic QR code](https://qrcodemadeeasy.com/guides/static-vs-dynamic-qr-code/): One stores your URL. The other stores a redirect.
+- [Free QR generators that never expire](https://qrcodemadeeasy.com/guides/free-qr-generators-that-never-expire/): How to test a generator. Not a ranking.
+- [QR code SVG](https://qrcodemadeeasy.com/qr-code-svg/): Vector download for print.
+- [vCard QR code generator](https://qrcodemadeeasy.com/vcard-qr-code-generator/): Contact tab. Details are fixed once printed.
+- [Wi-Fi QR code generator](https://qrcodemadeeasy.com/wifi-qr-code-generator/): Guest network only. The password is in the image.
+- [QR code examples](https://qrcodemadeeasy.com/examples/): Scannable samples with the payload written out.
+- [Dark blue QR code](https://qrcodemadeeasy.com/guides/qr-code-colors/dark-blue/): Start at #0B1F6E on white.
+- [QR codes for schools](https://qrcodemadeeasy.com/for/schools/): Forms, guest Wi-Fi, and classroom pages. No student data in the code.
+
 ## Site information
 
 - [Privacy policy](https://qrcodemadeeasy.com/privacy/)

@@ -1,7 +1,41 @@
-# Allow search crawlers through the existing default rules. Opt out of
-# OpenAI's GPTBot training crawler; this does not cover every AI crawler.
+# Public site. Search crawlers and AI answer crawlers may fetch it.
+# /scanned/ is an internal preview path and stays out of the index.
+#
+# GPTBot is OpenAI's training crawler. It stays blocked on purpose.
+# Bud opted out in November 2026 (commit note: "GPTBot training opt-out").
+# That block does not apply to search or answer crawlers, which are
+# allowed below and by the default rule.
+
 User-agent: GPTBot
 Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /scanned/
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /scanned/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /scanned/
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /scanned/
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /scanned/
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /scanned/
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /scanned/
+Allow: /
 
 User-agent: *
 Disallow: /scanned/
